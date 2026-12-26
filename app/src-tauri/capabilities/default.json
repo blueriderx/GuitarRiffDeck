@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "main window: core events, log forwarding (debug builds only register the log plugin), opening http(s) links in the browser and the contact address (설정 > 정보) in the mail app",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "log:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://*"
+        },
+        {
+          "url": "http://*"
+        },
+        {
+          "url": "mailto:blueridedmin@gmail.com"
+        }
+      ]
+    }
+  ]
+}

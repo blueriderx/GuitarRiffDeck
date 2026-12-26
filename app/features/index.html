@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>기능 — GuitarRiffDeck</title>
+    <meta name="theme-color" content="#1f5fd6" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+    <script type="module" src="../src/page.js"></script>
+  </head>
+  <body class="page">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="logo" aria-hidden="true"></span>GuitarRiffDeck</a>
+      <div class="actions">
+        <a class="btn primary" href="../">뷰어 열기</a>
+        <button class="btn" id="install" type="button" hidden>앱 설치</button>
+        <details class="menu">
+          <summary class="btn" aria-label="메뉴">☰</summary>
+          <nav>
+            <a href="../">뷰어</a>
+            <a href="../homepage/">소개·설치</a>
+            <a href="../features/">기능</a>
+            <a href="../notation-editor/">악보 편집기</a>
+            <a href="../sheet-music-scanner/">악보 스캐너</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main>
+      <h1>기능</h1>
+      <p class="lead">기타 프로 3부터 8까지(.gp3 .gp4 .gp5 .gpx .gp)와 MusicXML 파일을 엽니다.</p>
+      <ul class="cards">
+        <li><h2>타브 + 오선 악보</h2><p>둘 다, 타브만, 악보만 골라 보기. 페이지 배치나 가로 한 줄 배치, 60~150% 확대.</p></li>
+        <li><h2>재생</h2><p>내장 음원으로 바로 재생. 악보를 누르면 그 위치부터, 재생 막대로 원하는 곳으로 이동.</p></li>
+        <li><h2>느리게 연습</h2><p>25%에서 200%까지 속도 조절, 구간 반복, 메트로놈, 카운트인.</p></li>
+        <li><h2>트랙 고르기</h2><p>보고 싶은 트랙만 표시하고, 악기별로 음소거·솔로.</p></li>
+        <li><h2>움직이는 지판</h2><p>재생 중인 음이 기타·베이스 지판 위에 프렛 번호로 표시됩니다.</p></li>
+        <li><h2>오프라인 · 개인 정보</h2><p>설치하면 인터넷 없이 실행. 파일은 서버로 보내지 않고 기기 안에서만 엽니다.</p></li>
+      </ul>
+      <div class="cta"><a class="btn primary big" href="../">예제로 써 보기</a></div>
+    </main>
+    <footer class="site-foot">악보 표시와 재생: alphaTab (MPL-2.0) · 악보 글꼴: Bravura (SIL OFL)</footer>
+  </body>
+</html>

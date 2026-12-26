@@ -1,0 +1,54 @@
+[package]
+name = "app"
+version = "0.1.0"
+description = "GuitarRiffDeck — Guitar Pro score viewer"
+authors = ["you"]
+license = "MPL-2.0"
+repository = ""
+edition = "2024"
+rust-version = "1.90"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.4", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+# unstable: child webviews (the YouTube player laid over the page, src/yt.rs)
+tauri = { version = "2.12.5", features = ["protocol-asset", "unstable"] }
+tauri-plugin-log = "2"
+# "브라우저로 보기": hands http(s) media links to the system browser.
+tauri-plugin-opener = "2"
+# Sound font downloads (src/soundfonts.rs): blocking client, rustls + ring (builds for Windows via cargo-xwin and for Android).
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+# Imported sound fonts come from the page in base64 chunks (already in the tree through tauri).
+base64 = "0.23"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-dialog = "2"
+tauri-plugin-window-state = "2"
+# Media files picked in the dialog join the asset scope for that run; this keeps them allowed after a restart.
+tauri-plugin-persisted-scope = { version = "2", features = ["protocol-asset"] }
+
+# YouTube player page loaded with WKWebView loadHTMLString:baseURL: (src/yt.rs); same versions wry uses.
+[target.'cfg(target_os = "macos")'.dependencies]
+# 인쇄 (lib.rs print_page): NSPrintOperation with margins and a completion delegate.
+objc2 = "0.6.4"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString", "NSURL", "NSGeometry", "NSArray", "NSLocale"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSResponder", "NSView", "NSWindow", "NSPrintInfo", "NSPrintOperation"] }
+objc2-web-kit = { version = "0.3.2", default-features = false, features = ["std", "objc2-app-kit", "WKWebView", "WKNavigation"] }
+
+# Android "파일 열기": document picker with a persisted read grant, so presets can reopen the score (picker/).
+[target.'cfg(target_os = "android")'.dependencies]
+tauri-plugin-picker = { path = "picker" }
+
+# Double-clicking a file while the app runs: hand it to the open window instead of starting a second one.
+[target.'cfg(any(target_os = "windows", target_os = "linux"))'.dependencies]
+tauri-plugin-single-instance = "2"

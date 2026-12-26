@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      html, body, #p { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      body.idle { cursor: none; }
+      iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; } /* the app's player bar drives it */
+    </style>
+  </head>
+  <body>
+    <div id="p"></div>
+    <script>
+      // YouTube player page of the desktop app (src/yt.rs loads it under an https origin so YouTube gets a Referer).
+      // It has no IPC: the app calls ytCmd() and reads the JSON it returns.
+      let yt = null;
+      let error = null;
+      let clicked = false;
+      let wanted = false; // plays only after the app's play command: YouTube starts on its own otherwise (load, cue, seek)
+      let moved = false; // mouse moves since the last command: the app shows its controls again
+      let lastMove = 0;
+      const fail = (code) => (error ??= code);
+      window.ytCmd = (c) => {
+        try {
+          if (c.op === 'play' || c.op === 'pause') wanted = c.op === 'play';
+          if (yt && c.op === 'play') yt.playVideo();
+          else if (yt && c.op === 'pause') yt.pauseVideo();
+          else if (yt && c.op === 'seek') {
+            const was = yt.getPlayerState();
+            // seekTo on a stopped video starts it: not started yet, cue it there instead (keeps the picture); else pause again
+            if (was === -1 || was === 5) yt.cueVideoById({ videoId: '__ID__', startSeconds: Math.max(0, c.t) });
+            else {
+              yt.seekTo(Math.max(0, c.t), true);
+              if (was !== 1 && was !== 3) yt.pauseVideo();
+            }
+          }
+          else if (yt && c.op === 'rate') yt.setPlaybackRate(c.r);
+          else if (yt && c.op === 'volume') yt.setVolume(Math.round(c.v * 100));
+        } catch {}
+        const s = { ready: !!yt, error, clicked, time: yt?.getCurrentTime?.() || 0, state: yt?.getPlayerState?.() ?? -1, duration: yt?.getDuration?.() || 0, rate: yt?.getPlaybackRate?.() || 1, title: yt?.getVideoData?.().title || '', moved };
+        clicked = moved = false;
+        return JSON.stringify(s);
+      };
+      addEventListener('mousedown', () => (clicked = true)); // the app takes keyboard focus back
+      addEventListener('mousemove', () => {
+        moved = true;
+        lastMove = performance.now();
+      });
+      // Like the app's own controls: the cursor hides 2.5 s after the mouse stops, while playing.
+      setInterval(() => document.body.classList.toggle('idle', yt?.getPlayerState?.() === 1 && performance.now() - lastMove > 2500), 250);
+      window.onYouTubeIframeAPIReady = () => {
+        const p = new YT.Player('p', {
+          videoId: '__ID__',
+          playerVars: { autoplay: 0, playsinline: 1, rel: 0, controls: 0, disablekb: 1 },
+          events: { onReady: () => (yt = p), onError: (e) => fail(e.data), onStateChange: (e) => e.data === 1 && !wanted && p.pauseVideo() },
+        });
+      };
+    </script>
+    <script src="https://www.youtube.com/iframe_api" onerror="fail('net')"></script>
+  </body>
+</html>

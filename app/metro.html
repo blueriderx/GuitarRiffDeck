@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Theme before the first paint, as index.html (src/pop.js keeps it up to date).
+      (function () {
+        var t;
+        try {
+          t = JSON.parse(localStorage.getItem('gpview.settings')).theme;
+        } catch (e) {}
+        document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      })();
+    </script>
+    <title>GuitarRiffDeck — Metronome</title>
+  </head>
+  <!-- pop-out metronome window (desktop app): the screen of src/metro-ui.js -->
+  <body class="app pop">
+    <main class="pop-main metro" id="metro"><div data-body></div></main>
+    <script type="module" src="./src/metro-pop.js"></script>
+  </body>
+</html>

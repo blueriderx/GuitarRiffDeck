@@ -1,0 +1,22 @@
+{
+  "name": "gp-view",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MPL-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prepare.mjs && vite build",
+    "tauri": "tauri",
+    "desktop": "tauri dev",
+    "desktop:build": "tauri build",
+    "ios:dev": "tauri ios dev",
+    "android:dev": "tauri android dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.4",
+    "vite": "^8.3.7"
+  },
+  "dependencies": {
+    "@coderline/alphatab": "^1.9.0"
+  }
+}

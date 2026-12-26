@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>악보 편집기 — GuitarRiffDeck</title>
+    <meta name="theme-color" content="#1f5fd6" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+    <script type="module" src="../src/page.js"></script>
+  </head>
+  <body class="page narrow">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="logo" aria-hidden="true"></span>GuitarRiffDeck</a>
+      <div class="actions">
+        <a class="btn primary" href="../">뷰어 열기</a>
+        <button class="btn" id="install" type="button" hidden>앱 설치</button>
+        <details class="menu">
+          <summary class="btn" aria-label="메뉴">☰</summary>
+          <nav>
+            <a href="../">뷰어</a>
+            <a href="../homepage/">소개·설치</a>
+            <a href="../features/">기능</a>
+            <a href="../notation-editor/">악보 편집기</a>
+            <a href="../sheet-music-scanner/">악보 스캐너</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main>
+      <h1>악보 편집기</h1>
+      <p class="lead">이 버전은 보기·듣기 전용입니다. 편집 기능은 아직 들어 있지 않습니다.</p>
+      <ul class="cards">
+        <li><h2>지금 할 수 있는 것</h2><p>파일 열기, 트랙 고르기, 재생·속도·반복, 지판 보기.</p></li>
+        <li><h2>다음에 넣을 수 있는 것</h2><p>음표·프렛 고치기, 마디 추가·삭제, 고친 파일 저장.</p></li>
+      </ul>
+      <div class="cta"><a class="btn primary big" href="../">뷰어로 가기</a></div>
+    </main>
+    <footer class="site-foot">파일은 기기 밖으로 나가지 않습니다</footer>
+  </body>
+</html>

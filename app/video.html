@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GuitarRiffDeck — Video</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #f2f2f4; font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; user-select: none; -webkit-user-select: none; cursor: default; }
+      #v, #v > * { width: 100%; height: 100%; border: 0; display: block; }
+      #v > iframe { pointer-events: none; } /* our bar drives it */
+      button { font: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid #6aa6ff; outline-offset: 2px; }
+      [hidden] { display: none !important; }
+      .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .f { fill: currentColor; stroke: none; }
+      .bar, .solo { position: fixed; transition: opacity 0.2s; }
+      .bar { left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 28px 14px 12px; background: linear-gradient(transparent, rgb(0 0 0 / 0.7)); font-variant-numeric: tabular-nums; }
+      .bar button { width: 40px; height: 40px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; }
+      .bar button:hover { background: rgb(255 255 255 / 0.14); }
+      .bar input { flex: 1; min-width: 0; height: 28px; margin: 0; accent-color: #4f93ff; }
+      #pp .on-pause, #pp.playing .on-play { display: none; }
+      #pp.playing .on-pause { display: block; }
+      .solo { top: 12px; left: 12px; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 10px; background: rgb(0 0 0 / 0.66); }
+      .solo button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: #f2f2f4; color: #1e2433; font-weight: 600; }
+      body.idle .bar { opacity: 0; }
+      body.idle { cursor: none; }
+      @media (prefers-reduced-motion: reduce) { .bar, .solo { transition: none; } }
+      /* YouTube in the macOS app is a native view above the page (src/media.js): controls go beside it, not over it */
+      body:has(.yt-slot) { display: flex; flex-direction: column; }
+      body:has(.yt-slot) #v { flex: 1; min-height: 0; height: auto; }
+      body:has(.yt-slot) .bar, body:has(.yt-slot) .solo { position: static; }
+      body.idle:has(.yt-slot) .bar { display: none; } /* the video takes the whole window */
+      body:has(.yt-slot) .bar { padding-top: 10px; }
+      body:has(.yt-slot) .solo { order: -1; border-radius: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="v"></div>
+    <div class="solo" id="solo" role="status" hidden>
+      <span data-i18n="video.solo"></span>
+      <button id="resync" type="button" data-i18n="video.resync"></button>
+    </div>
+    <div class="bar" id="bar">
+      <button id="pp" type="button" data-i18n-aria-label="video.play" data-i18n-title="video.play">
+        <svg class="i f on-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+        <svg class="i f on-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+      </button>
+      <span id="cur">0:00</span>
+      <input id="seek" type="range" min="0" max="0" step="0.1" value="0" data-i18n-aria-label="video.seek" />
+      <span id="dur">0:00</span>
+      <button id="fs" type="button" data-i18n-aria-label="video.fullscreen" data-i18n-title="video.fullscreen">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+      </button>
+    </div>
+    <script type="module" src="./src/video.js"></script>
+  </body>
+</html>

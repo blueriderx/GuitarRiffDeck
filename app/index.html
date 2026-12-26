@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Theme before the first paint (src/app.js keeps it up to date): the saved choice, else the OS.
+      (function () {
+        var t;
+        try {
+          t = JSON.parse(localStorage.getItem('gpview.settings')).theme;
+        } catch (e) {}
+        document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      })();
+    </script>
+    <title>GuitarRiffDeck – 기타 타브 악보 플레이어</title>
+    <link rel="icon" href="./icons/icon-192.png" />
+    <script src="./alphatab/alphaTab.min.js"></script>
+  </head>
+  <body class="app">
+    <header class="toolbar">
+      <div class="app-brand"><svg class="logo" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#4f93ff"/><path fill="#121829" transform="translate(1.3 1)" d="M9.3 7.6C12 6.9 15.3 8.9 18.4 12c.6.6.6 1.4 0 2-3.1 3.1-6.4 5.1-9.1 4.4-1.6-.4-2-2.1-1.9-5.4-.1-3.3.3-5 1.9-5.4Z"/></svg><span id="brand-name" data-i18n="app"></span></div>
+      <div class="tools tools-l">
+          <button class="tool" id="open" type="button" data-i18n-title="openFile" data-i18n-aria-label="openFile" hidden>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z" /></svg>
+        </button>
+          <button class="tool" id="presets-toggle" type="button" data-i18n-title="presets" data-i18n-aria-label="presets" aria-haspopup="dialog" hidden>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" /></svg>
+        </button>
+      </div>
+      <div class="song" id="song" hidden>
+        <strong id="title"></strong>
+        <span id="artist"></span>
+      </div>
+      <nav class="doc-bar" id="doc-bar" data-i18n-aria-label="openScores" hidden>
+        <div class="doc-tabs" id="doc-tabs" role="tablist" data-i18n-aria-label="openScores"></div>
+        <button class="tool" id="doc-new" type="button" data-i18n-title="openFile" data-i18n-aria-label="openFile">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+      </nav>
+      <div class="tools">
+        <button class="tool" id="tracks-toggle" type="button" data-i18n-title="tracksToggle" data-i18n-aria-label="tracksToggle" aria-expanded="false" aria-controls="tracks" hidden>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+        </button>
+        <button class="tool" id="metro-toggle" type="button" data-i18n-title="metronome" data-i18n-aria-label="metronome" aria-haspopup="dialog">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5L19 21H5z" /><path d="M12 16l5-9" /></svg>
+        </button>
+        <button class="tool" id="tuner-toggle" type="button" data-i18n-title="tuner" data-i18n-aria-label="tuner" aria-haspopup="dialog">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3v6.5a3.5 3.5 0 0 0 7 0V3" /><path d="M12 13v8" /></svg>
+        </button>
+        <button class="tool" id="settings-toggle" type="button" data-i18n-title="settings" data-i18n-aria-label="settings" aria-haspopup="dialog">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h3M13 17h7" /><circle cx="16" cy="7" r="2.5" /><circle cx="10" cy="17" r="2.5" /></svg>
+        </button>
+        <button class="tool" id="print" type="button" data-i18n-title="print" data-i18n-aria-label="print" hidden>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6" /><path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" /><path d="M7 14h10v7H7z" /></svg>
+        </button>
+        <input id="file" type="file" accept=".gp,.gp3,.gp4,.gp5,.gpx,.musicxml,.xml" hidden />
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="no-score-bar" id="no-score" hidden>
+        <span id="no-score-text" data-i18n="noScore"></span>
+        <button class="btn-s" id="score-connect" type="button" data-i18n="noScore.connect"></button>
+      </div>
+      <aside class="panel tracks" id="tracks" data-i18n-aria-label="tracksToggle" hidden>
+        <div class="panel-head">
+          <div class="tabs" role="tablist" data-i18n-aria-label="panel">
+            <button class="tab" id="tab-media" type="button" role="tab" aria-selected="false" aria-controls="pane-media" tabindex="-1" data-i18n="tab.media"></button>
+            <button class="tab" id="tab-tracks" type="button" role="tab" aria-selected="true" aria-controls="pane-tracks" data-i18n="tab.tracks"></button>
+          </div>
+          <button class="tool close" type="button" data-close="tracks" data-i18n-title="close" data-i18n-aria-label="close">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <div class="pane media" id="pane-media" role="tabpanel" aria-labelledby="tab-media" tabindex="0" hidden>
+          <form id="m-form" novalidate>
+            <label class="field"><span data-i18n="m.title"></span> <input id="m-title" type="text" autocomplete="off" spellcheck="false" /></label>
+            <label class="field"><span data-i18n="m.genre"></span> <input id="m-genre" type="text" autocomplete="off" spellcheck="false" /></label>
+            <label class="field"><span data-i18n="m.key"></span> <select id="m-key"></select></label>
+            <label class="field"><span data-i18n="m.tempo"></span> <input id="m-tempo" type="number" min="20" max="400" step="1" inputmode="numeric" data-i18n-aria-label="m.tempoUnit" style="width:5em" /></label>
+            <fieldset class="slots">
+              <legend data-i18n="m.sources"></legend>
+              <div id="slots"></div>
+              <p class="hint" data-i18n="m.sourcesHint"></p>
+            </fieldset>
+            <div class="form-actions">
+              <button class="btn-s danger-text" id="m-delete" type="button" data-i18n="delete"></button>
+              <button class="btn-s" id="m-export" type="button" hidden data-i18n="m.export"></button>
+              <span class="grow"></span>
+              <button class="btn-s" id="m-cancel" type="button" data-i18n="cancel"></button>
+              <button class="btn-s primary" type="submit" data-i18n="save"></button>
+            </div>
+          </form>
+          <div id="m-view" hidden>
+            <div class="m-head">
+              <p class="m-name"><strong id="m-name"></strong><span class="m-genre" id="m-genre-label"></span><span class="m-genre" id="m-key-label"></span><span class="m-genre" id="m-tempo-label"></span></p>
+              <button class="tool" id="m-edit" type="button" data-i18n-title="m.edit" data-i18n-aria-label="m.editLabel">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
+              </button>
+            </div>
+            <label class="field"><span data-i18n="m.source"></span>
+              <select id="m-source"></select>
+            </label>
+            <div class="stage" id="stage" hidden></div>
+            <div class="m-ctl" id="m-ctl" hidden>
+              <span class="m-transport">
+                <button class="tool" id="m-pp" type="button" data-i18n-title="m.play" data-i18n-aria-label="m.play">
+                  <svg class="i f on-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+                  <svg class="i f on-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+                </button>
+                <button class="tool m-nudge" id="m-back" type="button" data-i18n-title="m.back" data-i18n-aria-label="m.back">−5</button>
+                <button class="tool m-nudge" id="m-fwd" type="button" data-i18n-title="m.fwd" data-i18n-aria-label="m.fwd">+5</button>
+              </span>
+              <span class="m-seek">
+                <span id="m-cur">0:00</span>
+                <input id="m-seek" type="range" min="0" max="0" step="1" value="0" data-i18n-aria-label="m.position" />
+                <span id="m-dur">0:00</span>
+              </span>
+              <span class="m-fine" id="m-fine" hidden>
+                <button class="btn-s" type="button" data-bpm="0.5" data-i18n="sync.lags" data-i18n-title="sync.lagsTitle"></button>
+                <output id="m-bpm"></output>
+                <button class="btn-s" type="button" data-bpm="-0.5" data-i18n="sync.rushes" data-i18n-title="sync.rushesTitle"></button>
+              </span>
+              <button class="chip" id="m-link" type="button" data-i18n-title="m.syncOn" aria-pressed="true">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
+                <span data-i18n="m.sync"></span>
+              </button>
+              <button class="chip" id="synth" type="button" data-i18n-title="synth.title" aria-pressed="false" hidden>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="M8 5v8M12 5v8M16 5v8M6.5 13h3M10.5 13h3M14.5 13h3" /></svg>
+                <span data-i18n="synth"></span>
+              </button>
+              <span class="vol" data-i18n-title="m.volume"><button class="vol-mute" type="button" data-i18n-title="mute" data-i18n-aria-label="mute" aria-pressed="false"><svg class="i on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg><svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg></button> <input id="m-vol" type="range" min="0" max="100" step="5" value="100" data-i18n-aria-label="m.volume" /> <output id="m-vol-out">100%</output></span>
+            </div>
+            <div class="sync-row" id="sync-row" hidden>
+              <button class="btn-s" id="sync-open" type="button" aria-haspopup="dialog" data-i18n="sync.open"></button>
+              <span class="sync-sum" id="sync-sum"></span>
+              <span class="grow"></span>
+              <button class="tool" id="m-popout" type="button" hidden>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="10" rx="1.5" /><path d="M8 19h12a1 1 0 0 0 1-1v-8" /></svg>
+              </button>
+              <button class="tool" id="m-browser" type="button" data-i18n-title="m.browser" data-i18n-aria-label="m.browser" hidden>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" /></svg>
+              </button>
+            </div>
+          </div>
+          <input id="media-file" type="file" hidden />
+        </div>
+        <div class="pane" id="pane-tracks" role="tabpanel" aria-labelledby="tab-tracks" tabindex="0">
+          <p class="hint" data-i18n="tracks.hint"></p>
+          <ul id="track-list"></ul>
+        </div>
+      </aside>
+      <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" data-i18n-aria-label="resizer" data-i18n-title="resizer.title"></div>
+
+      <section class="viewport" id="viewport" data-i18n-aria-label="score">
+        <div id="score"></div>
+      </section>
+      <div class="drop" id="drop">
+        <div class="strings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="drop-actions">
+          <button class="big primary" id="open-big" type="button" data-i18n="openFile"></button>
+          <button class="big" id="presets-open" type="button" aria-haspopup="dialog" data-i18n="presets"></button>
+        </div>
+        <section class="recent" id="recent" aria-labelledby="recent-head" hidden>
+          <h2 id="recent-head" data-i18n="recent"></h2>
+          <ul class="rows" id="recent-list"></ul>
+        </section>
+        <p class="formats" data-i18n="formats"></p>
+        <p class="drag-hint" data-i18n="dragHint"></p>
+      </div>
+      <div class="busy" id="busy" hidden data-i18n="loading"></div>
+    </main>
+
+    <footer class="player" id="player" hidden>
+      <div class="fretboard" id="fretboard" hidden>
+        <div class="fret-head">
+          <label><span data-i18n="fret.track"></span> <select id="fret-track"></select></label>
+        </div>
+        <div class="fret-scroll"><svg id="fret-svg" role="img" data-i18n-aria-label="fret.svg"></svg></div>
+      </div>
+      <div class="bar">
+        <div class="transport">
+          <button class="tool" id="stop" type="button" data-i18n-title="toStart" data-i18n-aria-label="toStart" disabled>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14" /><path class="f" d="M19 5.5v13L9 12z" /></svg>
+          </button>
+          <button class="play" id="play" type="button" data-i18n-title="play.title" data-i18n-aria-label="play" disabled>
+            <svg class="i f on-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+            <svg class="i f on-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+          </button>
+        </div>
+        <div class="seek">
+          <span id="time">0:00</span>
+          <input id="position" type="range" min="0" max="0" value="0" step="100" data-i18n-aria-label="position" />
+          <span id="total">0:00</span>
+        </div>
+        <label class="speed" data-i18n-title="speed.label"><span data-i18n="speed"></span> <input id="speed" type="range" min="25" max="200" step="5" value="100" data-i18n-aria-label="speed.label" /> <output id="speed-out">100%</output></label>
+        <span class="vol" data-i18n-title="volume"><button class="vol-mute" type="button" data-i18n-title="mute" data-i18n-aria-label="mute" aria-pressed="false"><svg class="i on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg><svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg></button> <input id="vol" type="range" min="0" max="100" step="5" value="100" data-i18n-aria-label="volume" /> <output id="vol-out">100%</output></span>
+        <div class="toggles">
+          <button class="chip" id="loop" type="button" data-i18n-title="loop" aria-pressed="false">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3" /><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H20" /><path d="M7 21l-3-3 3-3" /><path d="M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H4" /></svg>
+            <span data-i18n="loop"></span>
+          </button>
+          <button class="chip" id="metronome" type="button" data-i18n-title="metronome" aria-pressed="false">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5L19 21H5z" /><path d="M12 16l5-9" /></svg>
+            <span data-i18n="metronome"></span>
+          </button>
+          <button class="chip" id="countin" type="button" data-i18n-title="countin" aria-pressed="false">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5M10 2h4" /></svg>
+            <span data-i18n="countin"></span>
+          </button>
+          <button class="chip" id="fret-toggle" type="button" data-i18n-title="fret" aria-pressed="false">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5" /><path d="M3 10h18M3 14h18M9 6v12M15 6v12" /></svg>
+            <span data-i18n="fret"></span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="sync" aria-labelledby="sync-head">
+      <form method="dialog" id="sync-form" novalidate>
+        <div class="panel-head">
+          <h2 id="sync-head" data-i18n="sync.open"></h2>
+          <button class="tool" type="button" data-dismiss data-i18n-title="close" data-i18n-aria-label="close">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <label class="field"><span data-i18n="sync.source"></span> <select id="sync-source"></select></label>
+        <div class="stage" id="sync-stage"></div>
+        <div class="sync-transport">
+          <button class="play small-play" id="sync-play" type="button" data-i18n-aria-label="sync.preview">
+            <svg class="i f on-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+            <svg class="i f on-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+          </button>
+          <div class="sync-track">
+            <input id="sync-pos" type="range" min="0" max="0" step="0.01" value="0" data-i18n-aria-label="sync.pos" />
+            <i class="mark" id="mark-start" data-i18n-title="sync.markStart" hidden></i>
+            <i class="mark end" id="mark-end" data-i18n-title="sync.markEnd" hidden></i>
+          </div>
+          <output id="sync-time">0:00.00</output>
+        </div>
+        <p class="sync-msg" id="sync-msg" role="status"></p>
+        <div class="sync-strip" id="sync-strip" hidden>
+          <div class="sync-block" id="sync-block" role="slider" tabindex="0" aria-valuemin="0" data-i18n-aria-label="sync.block" data-i18n-title="sync.blockTitle"></div>
+          <i class="sync-now" id="sync-now" aria-hidden="true"></i>
+        </div>
+        <div class="sync-btns">
+          <button class="btn-s" id="sync-check-start" type="button" data-i18n="sync.checkStart"></button>
+          <button class="btn-s" id="sync-check-end" type="button" data-i18n="sync.checkEnd"></button>
+        </div>
+        <div class="sync-field">
+          <label for="sync-start" data-i18n="sync.start"></label>
+          <span class="sec"><input id="sync-start" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" /> <span data-i18n="sync.sec"></span></span>
+          <button class="btn-s" type="button" data-here="sync-start" data-i18n="sync.here"></button>
+        </div>
+        <div class="sync-field">
+          <label for="sync-end" data-i18n="sync.end"></label>
+          <span class="sec"><input id="sync-end" type="number" min="0" step="0.01" inputmode="decimal" data-i18n-placeholder="auto" /> <span data-i18n="sync.sec"></span></span>
+          <button class="btn-s" type="button" data-here="sync-end" data-i18n="sync.here"></button>
+        </div>
+        <div class="sync-field">
+          <label for="sync-bpm" data-i18n="sync.bpm"></label>
+          <span class="sec"><input id="sync-bpm" type="number" min="20" max="400" step="0.5" inputmode="decimal" /> <span>BPM</span></span>
+        </div>
+        <div class="sync-btns">
+          <button class="btn-s" type="button" data-bpm="0.5" data-i18n="sync.lags" data-i18n-title="sync.lagsTitle"></button>
+          <button class="btn-s" type="button" data-bpm="-0.5" data-i18n="sync.rushes" data-i18n-title="sync.rushesTitle"></button>
+        </div>
+        <p class="hint" data-i18n="sync.bpmHint"></p>
+        <p class="hint" data-i18n="sync.hint"></p>
+        <div class="modal-actions">
+          <button class="btn-s" id="sync-reset" type="button" data-i18n="reset"></button>
+          <span class="grow"></span>
+          <button class="btn-s" type="button" data-dismiss data-i18n="cancel"></button>
+          <button class="btn-s primary" id="sync-save" type="submit" data-i18n="save"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="presets" aria-labelledby="presets-head">
+      <div class="panel-head">
+        <h2 id="presets-head" data-i18n="presets"></h2>
+        <button class="tool" type="button" data-dismiss data-i18n-title="close" data-i18n-aria-label="close">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <ul class="rows" id="preset-list"></ul>
+      <p class="empty" id="presets-empty" hidden data-i18n="presets.empty"></p>
+      <div class="modal-actions">
+        <button class="btn-s" id="presets-new" type="button" data-i18n="preset.new"></button>
+        <span class="grow"></span>
+        <button class="btn-s" id="presets-import" type="button" data-i18n="presets.import"></button>
+      </div>
+    </dialog>
+
+    <dialog class="modal confirm" id="confirm" aria-labelledby="confirm-text">
+      <form method="dialog">
+        <p id="confirm-text"></p>
+        <div class="modal-actions">
+          <span class="grow"></span>
+          <button class="btn-s" value="cancel" autofocus data-i18n="cancel"></button>
+          <button class="btn-s danger" value="ok" data-i18n="delete"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal settings" id="settings" aria-labelledby="settings-head">
+      <div class="panel-head">
+        <h2 id="settings-head" data-i18n="settings"></h2>
+        <button class="tool" type="button" data-dismiss data-i18n-title="close" data-i18n-aria-label="close">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="set-body">
+        <div class="set-nav" role="tablist" data-i18n-aria-label="set.sections" aria-orientation="vertical">
+          <button type="button" role="tab" id="st-screen" aria-controls="sp-screen" data-i18n="set.screen"></button>
+          <button type="button" role="tab" id="st-play" aria-controls="sp-play" data-i18n="set.play"></button>
+          <button type="button" role="tab" id="st-font" aria-controls="sp-font" data-i18n="set.font"></button>
+          <button type="button" role="tab" id="st-data" aria-controls="sp-data" data-i18n="set.data"></button>
+          <button type="button" role="tab" id="st-info" aria-controls="sp-info" data-i18n="set.info"></button>
+        </div>
+        <div class="set-panes">
+          <section class="set-pane" id="sp-screen" role="tabpanel" aria-labelledby="st-screen">
+            <h3 data-i18n="set.screen"></h3>
+            <!-- each language by its own name -->
+            <label class="row"><span data-i18n="set.lang"></span>
+              <select id="lang">
+                <option value="system" data-i18n="system"></option>
+                <option value="ko">한국어</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="ja">日本語</option>
+                <option value="zh-Hans">简体中文</option>
+                <option value="zh-Hant">繁體中文</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+              </select>
+            </label>
+            <label class="row"><span data-i18n="set.theme"></span>
+              <select id="theme">
+                <option value="system" data-i18n="system"></option>
+                <option value="light" data-i18n="theme.light"></option>
+                <option value="dark" data-i18n="theme.dark"></option>
+              </select>
+            </label>
+            <label class="row"><span data-i18n="set.view"></span>
+              <select id="view">
+                <option value="0" data-i18n="view.both"></option>
+                <option value="3" data-i18n="view.tab"></option>
+                <option value="2" data-i18n="view.score"></option>
+              </select>
+            </label>
+            <label class="row"><span data-i18n="set.layout"></span>
+              <select id="layout">
+                <option value="0" data-i18n="page"></option>
+                <option value="1" data-i18n="layout.line"></option>
+              </select>
+            </label>
+            <label class="row"><span data-i18n="set.zoom"></span>
+              <select id="zoom">
+                <option value="0.6">60%</option>
+                <option value="0.8">80%</option>
+                <option value="1">100%</option>
+                <option value="1.25">125%</option>
+                <option value="1.5">150%</option>
+              </select>
+            </label>
+            <label class="row"><span data-i18n="set.bars"></span>
+              <select id="bars">
+                <option value="-1" data-i18n="auto"></option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </label>
+            <p class="hint" data-i18n="set.barsHint"></p>
+          </section>
+          <section class="set-pane" id="sp-play" role="tabpanel" aria-labelledby="st-play">
+            <h3 data-i18n="set.play"></h3>
+            <label class="row"><span data-i18n="set.scroll"></span>
+              <select id="scroll">
+                <option value="1" data-i18n="scroll.cont"></option>
+                <option value="2" data-i18n="page"></option>
+                <option value="0" data-i18n="scroll.off"></option>
+              </select>
+            </label>
+            <div class="row">
+              <label for="metro-vol" data-i18n="set.metroVol"></label>
+              <span class="vol"><input id="metro-vol" type="range" min="0" max="100" step="5" value="100" /> <output id="metro-vol-out">100%</output></span>
+            </div>
+            <div class="row">
+              <label for="countin-vol" data-i18n="set.countinVol"></label>
+              <span class="vol"><input id="countin-vol" type="range" min="0" max="100" step="5" value="100" /> <output id="countin-vol-out">100%</output></span>
+            </div>
+            <p class="hint" data-i18n="set.volHint"></p>
+            <label class="row"><span data-i18n="set.synth"></span>
+              <input type="checkbox" id="synth-default" />
+            </label>
+            <p class="hint" data-i18n="set.synthHint"></p>
+          </section>
+          <section class="set-pane" id="sp-font" role="tabpanel" aria-labelledby="st-font">
+            <h3 data-i18n="set.font"></h3>
+            <p class="font-now"><span data-i18n="font.now"></span> <strong id="font-now"></strong></p>
+            <div class="form-actions">
+              <button class="btn-s" id="font-open" type="button" data-i18n="font.open"></button>
+              <button class="btn-s" id="font-reset" type="button" data-i18n="font.reset"></button>
+            </div>
+            <input id="font-file" type="file" accept=".sf2,.sf3" hidden />
+            <p class="hint" id="font-web-note" hidden data-i18n="font.webNote"></p>
+            <div id="font-saved" hidden>
+              <h4 data-i18n="font.saved"></h4>
+              <ul class="rows" id="font-list"></ul>
+            </div>
+            <div id="font-downloads" hidden>
+              <h4 data-i18n="font.downloads"></h4>
+              <ul class="rows" id="font-dl"></ul>
+            </div>
+            <p class="hint" data-i18n="font.hint"></p>
+          </section>
+          <section class="set-pane" id="sp-data" role="tabpanel" aria-labelledby="st-data">
+            <h3 data-i18n="set.data"></h3>
+            <div class="set-actions">
+              <button class="btn-s app-only" id="presets-dir" type="button" data-i18n="data.presetsDir"></button>
+              <button class="btn-s app-only" id="presets-export-all" type="button" data-i18n="data.exportAll"></button>
+              <button class="btn-s danger-text" id="recent-clear" type="button" data-i18n="data.recentClear"></button>
+            </div>
+            <label class="row"><span data-i18n="data.reopen"></span>
+              <input type="checkbox" id="reopen-tabs" />
+            </label>
+            <p class="hint" data-i18n="data.reopenHint"></p>
+          </section>
+          <section class="set-pane" id="sp-info" role="tabpanel" aria-labelledby="st-info">
+            <h3 data-i18n="set.info"></h3>
+            <p><span data-i18n="app"></span> <span id="app-version"></span></p>
+            <p data-i18n="info.about"></p>
+            <div class="set-actions">
+              <button class="btn-s" id="info-privacy" type="button" aria-haspopup="dialog" data-i18n="info.privacy"></button>
+            </div>
+            <p><span data-i18n="info.contact"></span>: <a href="mailto:blueridedmin@gmail.com">blueridedmin@gmail.com</a></p>
+            <!-- 후원: hidden in the Android/iOS apps (store payment rules); Korean gets 카카오페이/토스, the rest Buy me a coffee (app.js) -->
+            <div id="support">
+              <h4 data-i18n="info.support"></h4>
+              <div id="support-ko" lang="ko">
+                <p class="phone-only"><a href="https://qr.kakaopay.com/2810060111426499510029069c402730">카카오페이로 후원</a></p>
+                <div class="no-phone">
+                  <p>휴대폰 카메라로 찍어 주세요.</p>
+                  <div class="qrs"><figure><img src="kakao.jpg" width="150" height="150" alt="카카오페이 후원 QR 코드" /><figcaption>카카오페이</figcaption></figure><figure><img src="toss.jpg" width="150" height="150" alt="토스 후원 QR 코드" /><figcaption>토스</figcaption></figure></div>
+                </div>
+              </div>
+              <p id="support-other" lang="en"><a href="https://buymeacoffee.com/blueriderxm">Buy me a coffee</a></p>
+            </div>
+            <h4 data-i18n="info.keys"></h4>
+            <dl class="keys">
+              <div><dt><kbd>Space</kbd></dt><dd data-i18n="keys.playPause"></dd></div>
+              <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd data-i18n="keys.page"></dd></div>
+              <div><dt><kbd>Ctrl</kbd>+<kbd>PageUp</kbd> / <kbd>PageDown</kbd></dt><dd data-i18n="keys.tabs"></dd></div>
+              <div><dt data-i18n="keys.middle"></dt><dd data-i18n="keys.closeTab"></dd></div>
+              <div><dt><kbd>Esc</kbd></dt><dd data-i18n="keys.esc"></dd></div>
+              <div><dt><kbd>⌘/Ctrl</kbd>+<kbd>O</kbd></dt><dd data-i18n="openFile"></dd></div>
+              <div><dt><kbd>⌘/Ctrl</kbd>+<kbd>,</kbd></dt><dd data-i18n="settings"></dd></div>
+              <div id="print-key"><dt><kbd>⌘/Ctrl</kbd>+<kbd>P</kbd></dt><dd data-i18n="print"></dd></div>
+              <div class="app-only"><dt data-i18n="keys.videoWin"></dt><dd data-i18n-html="keys.video"></dd></div>
+            </dl>
+            <h4 data-i18n="info.licenses"></h4>
+            <ul class="licenses">
+              <li><strong>GuitarRiffDeck</strong> — Mozilla Public License 2.0, <a href="https://github.com/blueriderx/GuitarRiffDeck">github.com/blueriderx/GuitarRiffDeck</a></li>
+              <li><strong>alphaTab</strong> — Mozilla Public License 2.0</li>
+              <li><strong data-i18n="lic.bravura"></strong> — SIL Open Font License 1.1</li>
+              <li><strong data-i18n="lic.sonivox"></strong> — Apache License 2.0, © Sonic Network Inc.</li>
+              <li data-i18n-html="lic.generalUser"></li>
+              <li><strong>MuseScore General</strong> — MIT License</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 개인정보처리방침: public/privacy.html (hosted as is for the stores) in a frame, sized like 설정 -->
+    <dialog class="modal settings privacy" id="privacy" aria-labelledby="privacy-head">
+      <div class="panel-head">
+        <h2 id="privacy-head" data-i18n="info.privacy"></h2>
+        <button class="tool" type="button" data-dismiss data-i18n-title="close" data-i18n-aria-label="close">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <iframe id="privacy-frame" data-i18n-title="info.privacy"></iframe>
+    </dialog>
+
+    <!-- 메트로놈 / 튜너 screens: contents from src/metro-ui.js / src/tuner-ui.js (also the desktop pop-out windows, metro.html / tuner.html) -->
+    <dialog class="modal metro" id="metro" aria-labelledby="metro-head">
+      <div class="panel-head">
+        <h2 id="metro-head" data-i18n="metronome"></h2>
+        <span class="grow"></span>
+        <button class="tool" type="button" data-pop="metro" data-i18n-title="pop.own" data-i18n-aria-label="pop.own" hidden>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4l-8 8" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+        </button>
+        <button class="tool" type="button" data-dismiss data-i18n-title="close" data-i18n-aria-label="close">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div data-body></div>
+    </dialog>
+
+    <dialog class="modal metro tuner" id="tuner" aria-labelledby="tuner-head">
+      <div class="panel-head">
+        <h2 id="tuner-head" data-i18n="tuner"></h2>
+        <span class="grow"></span>
+        <button class="tool" type="button" data-pop="tuner" data-i18n-title="pop.own" data-i18n-aria-label="pop.own" hidden>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4l-8 8" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+        </button>
+        <button class="tool" type="button" data-dismiss data-i18n-title="close" data-i18n-aria-label="close">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div data-body></div>
+    </dialog>
+
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <!-- 인쇄: the print copy of the score (app.js printScore); off screen, the only thing @media print shows -->
+    <div id="print-host" aria-hidden="true"></div>
+    <script type="module" src="./src/app.js"></script>
+    <script type="module" src="./src/native.js"></script>
+  </body>
+</html>
