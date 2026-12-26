@@ -1313,13 +1313,15 @@ privacyFrame.addEventListener('load', () => {
   d.addEventListener('keydown', (e) => e.key === 'Escape' && $('privacy').close());
   d.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href]');
-    if (!a || new URL(a.href).origin === location.origin) return;
+    if (!a) return;
     e.preventDefault();
-    openOut(a.href);
+    if (new URL(a.href).origin === location.origin) d.location.replace(a.href); // 한국어/English
+    else openOut(a.href);
   });
 });
 $('info-privacy').addEventListener('click', () => {
-  privacyFrame.src = `privacy.html#${getLang() === 'ko' ? 'ko' : 'en'}`;
+  // replace, here and above: a history entry would take Android's back button instead of gpBack
+  privacyFrame.contentWindow.location.replace(new URL(`privacy.html#${getLang() === 'ko' ? 'ko' : 'en'}`, location.href));
   privacyTheme();
   $('privacy').showModal();
 });
@@ -1336,6 +1338,15 @@ const supportLang = () => {
   $('support-other').hidden = getLang() === 'ko';
 };
 supportLang();
+
+// Android's back button (MainActivity.kt): closes the top dialog, else the phone's side panel; false when nothing was open.
+window.gpBack = () => {
+  const d = $('confirm').open ? $('confirm') : [...document.querySelectorAll('dialog[open]')].at(-1); // 확인 opens over any other
+  if (d) d.close();
+  else if (mq.matches && !noScore() && !$('tracks').hidden) closeFloating();
+  else return false;
+  return true;
+};
 
 document.addEventListener('keydown', (e) => {
   // ⌘/Ctrl+P 인쇄, also over dialogs: the webview's own print would print the page, which @media print blanks out.
