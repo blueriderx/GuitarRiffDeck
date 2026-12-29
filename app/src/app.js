@@ -212,6 +212,34 @@ const FILE_ICON = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d
 const PRESET_ICON = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path class="f" d="M10 9.2v5.6l4.6-2.8z" /></svg>';
 const X_ICON = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>';
 
+// iPhone/iPad: scores put in the app's folder from a computer (lib.rs shared_scores), listed under the recent ones.
+async function showShared() {
+  if (!tauri || desktopApp || androidApp) return;
+  const names = await tauri.core.invoke('shared_scores').catch(() => []);
+  $('shared-list').replaceChildren(
+    ...names.map((name) => {
+      const li = document.createElement('li');
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'recent-open';
+      open.innerHTML = FILE_ICON + '<span class="recent-text"><strong></strong></span>';
+      open.querySelector('strong').textContent = name;
+      open.addEventListener('click', async () => {
+        try {
+          openFile(new File([fileBytes(await tauri.core.invoke('shared_score', { name }))], name));
+        } catch (e) {
+          toast(t('err.open', { e }));
+        }
+      });
+      li.append(open);
+      return li;
+    })
+  );
+  $('shared').hidden = !names.length;
+}
+showShared();
+document.addEventListener('visibilitychange', () => document.hidden || showShared()); // files copied while the app was in the background
+
 async function showRecent() {
   const [files, presets] = await Promise.all([listRecent().catch(() => []), listPresets().catch(() => [])]); // no IndexedDB: no list
   const items = [...files, ...presets.map((p) => ({ ...p, preset: true }))].sort((a, b) => b.openedAt - a.openedAt).slice(0, 10);

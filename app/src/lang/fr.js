@@ -25,6 +25,7 @@ export default {
   preset: 'Préréglage',
   presets: 'Préréglages',
   recent: 'Fichiers récents',
+  shared: "Ajoutées depuis l'ordinateur",
   score: 'Partition',
   formats: 'Ouvre les fichiers Guitar Pro 3–8 (.gp, .gpx, .gp5, .gp4, .gp3) et MusicXML.',
   dragHint: 'Vous pouvez aussi déposer un fichier sur la fenêtre.',

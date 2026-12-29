@@ -32,7 +32,36 @@ fn is_score(p: &PathBuf) -> bool {
 #[cfg_attr(target_os = "android", allow(dead_code))]
 fn read_file(path: &PathBuf) -> std::io::Result<OpenedFile> {
   let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-  Ok(OpenedFile { name, path: path.to_string_lossy().into_owned(), bytes: std::fs::read(path)? })
+  // iOS: no path, so the page keeps the bytes: the app's folder moves with every update and an opened file is a passing copy.
+  let kept = if cfg!(target_os = "ios") { String::new() } else { path.to_string_lossy().into_owned() };
+  Ok(OpenedFile { name, path: kept, bytes: std::fs::read(path)? })
+}
+
+/// iPhone/iPad: scores the user put in the app's folder over the cable (Finder, iTunes, Apple Devices; UIFileSharingEnabled).
+/// shortcut: top folder only, walk the subfolders when people ask for them.
+#[cfg(target_os = "ios")]
+#[tauri::command]
+fn shared_scores(app: AppHandle) -> Result<Vec<String>, String> {
+  let dir = app.path().document_dir().map_err(|e| e.to_string())?;
+  let mut names: Vec<String> = std::fs::read_dir(dir)
+    .map_err(|e| e.to_string())?
+    .flatten()
+    .filter(|e| is_score(&e.path()))
+    .map(|e| e.file_name().to_string_lossy().into_owned())
+    .collect();
+  names.sort_by_key(|n| n.to_lowercase());
+  Ok(names)
+}
+
+/// One of shared_scores, by its name (a plain file name: nothing outside that folder).
+#[cfg(target_os = "ios")]
+#[tauri::command]
+fn shared_score(app: AppHandle, name: String) -> Result<OpenedFile, String> {
+  let path = app.path().document_dir().map_err(|e| e.to_string())?.join(&name);
+  if path.file_name() != Some(name.as_ref()) || !is_score(&path) {
+    return Err(format!("not a score file: {name}"));
+  }
+  read_file(&path).map_err(|e| e.to_string())
 }
 
 #[cfg_attr(target_os = "android", allow(dead_code))]
@@ -40,6 +69,11 @@ fn queue(app: &AppHandle, path: PathBuf) {
   let path = std::path::absolute(&path).unwrap_or(path); // argv may be relative; presets need the full path
   match read_file(&path) {
     Ok(f) => {
+      // iOS copies a file opened from another app into Documents/Inbox and leaves the copy to us.
+      #[cfg(target_os = "ios")]
+      if path.parent().is_some_and(|p| p.ends_with("Documents/Inbox")) { // not compared whole: /var and /private/var are the same
+        let _ = std::fs::remove_file(&path);
+      }
       app.state::<Pending>().0.lock().unwrap().push(f);
       let _ = app.emit("open-file", ());
     }
@@ -318,6 +352,10 @@ pub fn run() {
       print_page,
       #[cfg(target_os = "android")]
       pick_score,
+      #[cfg(target_os = "ios")]
+      shared_scores,
+      #[cfg(target_os = "ios")]
+      shared_score,
       #[cfg(desktop)]
       yt::yt_open,
       #[cfg(desktop)]
@@ -426,6 +464,18 @@ pub fn run() {
             .level(log::LevelFilter::Info)
             .build(),
         )?;
+      }
+      // Behind the page until it paints: the launch screen's color (Assets.xcassets), not wry's white/black.
+      #[cfg(target_os = "ios")]
+      if let Some(w) = app.get_webview_window("main") {
+        w.with_webview(|wv| {
+          let view = unsafe { &*(wv.inner() as *const objc2_ui_kit::UIView) }; // a WKWebView
+          let color = objc2_ui_kit::UIColor::colorNamed(objc2_foundation::ns_string!("LaunchBackground"));
+          view.setBackgroundColor(color.as_deref());
+          if let Some(parent) = view.superview() {
+            parent.setBackgroundColor(color.as_deref());
+          }
+        })?;
       }
       // Windows/Linux pass the file on the command line (macOS uses RunEvent::Opened).
       #[cfg(desktop)]

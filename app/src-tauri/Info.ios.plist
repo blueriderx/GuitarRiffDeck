@@ -6,6 +6,12 @@
   <!-- Without this key iOS ends the app when the tuner asks for the microphone. -->
   <key>NSMicrophoneUsageDescription</key>
   <string>튜너가 악기 소리를 들으려면 마이크가 필요해요. The tuner listens to your instrument through the microphone.</string>
+  <!-- The app's folder in Finder / iTunes / Apple Devices over the cable (lib.rs shared_scores). -->
+  <key>UIFileSharingEnabled</key>
+  <true/>
+  <!-- false: iOS hands over a copy (Documents/Inbox). In place would need a security-scoped URL, which tao does not keep. -->
+  <key>LSSupportsOpeningDocumentsInPlace</key>
+  <false/>
   <!-- iOS has no type for these extensions, and its file picker greys out such files when the page's file input lists them (index.html #file, #font-file). -->
   <key>UTImportedTypeDeclarations</key>
   <array>

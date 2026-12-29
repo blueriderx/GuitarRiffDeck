@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "fileAssociations": [
+      {
+        "ext": ["gp", "gp3", "gp4", "gp5", "gpx"],
+        "contentTypes": ["kr.gpview.guitarpro"],
+        "name": "Guitar Pro",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["musicxml"],
+        "contentTypes": ["com.recordare.musicxml.uncompressed"],
+        "name": "MusicXML",
+        "role": "Viewer"
+      }
+    ]
+  }
+}

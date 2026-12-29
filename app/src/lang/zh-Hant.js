@@ -25,6 +25,7 @@ export default {
   preset: '預設集',
   presets: '預設集',
   recent: '最近的檔案',
+  shared: '從電腦加入的樂譜',
   score: '樂譜',
   formats: '可開啟 Guitar Pro 3–8（.gp、.gpx、.gp5、.gp4、.gp3）與 MusicXML 檔案。',
   dragHint: '也可以把檔案拖曳到視窗中開啟。',

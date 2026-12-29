@@ -25,6 +25,7 @@ export default {
   preset: '预设',
   presets: '预设',
   recent: '最近文件',
+  shared: '从电脑添加的乐谱',
   score: '乐谱',
   formats: '可打开 Guitar Pro 3–8（.gp、.gpx、.gp5、.gp4、.gp3）和 MusicXML 文件。',
   dragHint: '也可以把文件拖到窗口里打开。',

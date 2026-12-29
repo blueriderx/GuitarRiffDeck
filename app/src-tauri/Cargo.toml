@@ -45,6 +45,11 @@ objc2-foundation = { version = "0.3.2", default-features = false, features = ["s
 objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSResponder", "NSView", "NSWindow", "NSPrintInfo", "NSPrintOperation"] }
 objc2-web-kit = { version = "0.3.2", default-features = false, features = ["std", "objc2-app-kit", "WKWebView", "WKNavigation"] }
 
+# The page's background before it paints (lib.rs setup); same versions wry uses.
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString"] }
+objc2-ui-kit = { version = "0.3.2", default-features = false, features = ["std", "UIColor", "UIResponder", "UIView"] }
+
 # Android "파일 열기": document picker with a persisted read grant, so presets can reopen the score (picker/).
 [target.'cfg(target_os = "android")'.dependencies]
 tauri-plugin-picker = { path = "picker" }

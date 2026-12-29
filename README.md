@@ -21,6 +21,8 @@ Apple 공증이나 Windows 코드 서명을 받지 않은 앱이라 이런 경�
 
 iOS 파일은 시뮬레이터에서만 확인했고 실제 기기에서는 실행해 보지 못한 시험판이며, 유튜브 연동과 인쇄는 아직 되지 않습니다.
 
+PC에서 아이폰으로 악보를 옮기려면 케이블로 연결하고 Finder(맥)나 Apple 기기 앱·iTunes(Windows)의 파일 공유에서 ScoreDeck에 넣으세요. 앱 시작 화면의 「PC에서 넣은 악보」에 나타납니다(폴더째 넣은 것은 나타나지 않음). iCloud Drive 등 파일 앱에 있는 악보는 「파일 열기」나 공유 메뉴의 ScoreDeck으로 엽니다.
+
 ### 기능
 
 - **악보**: `.gp3` `.gp4` `.gp5` `.gpx` `.gp` `.musicxml` 파일. 트랙별 보기와 볼륨, 여러 악보를 탭으로 열기, 인쇄(데스크탑)
@@ -93,6 +95,8 @@ An app for viewing Guitar Pro and MusicXML scores and practising along with them
 These warnings appear because the app is not notarized by Apple or code-signed for Windows.
 
 The iOS file is an experimental build that has been checked only in the simulator, not on a real device, and YouTube sync and printing do not work in it.
+
+To move scores from a computer to an iPhone, connect it with a cable and add them to ScoreDeck under file sharing in Finder (Mac) or in the Apple Devices app or iTunes (Windows). They appear under “Added from your computer” on the start screen (files inside folders do not). Scores in the Files app, such as in iCloud Drive, open with “Open file” or with ScoreDeck in the share menu.
 
 ### Features
 

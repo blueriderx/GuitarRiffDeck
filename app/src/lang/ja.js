@@ -25,6 +25,7 @@ export default {
   preset: 'プリセット',
   presets: 'プリセット',
   recent: '最近のファイル',
+  shared: 'パソコンから追加した楽譜',
   score: '楽譜',
   formats: 'Guitar Pro 3–8(.gp, .gpx, .gp5, .gp4, .gp3)と MusicXML ファイルを開けます。',
   dragHint: 'ファイルをウィンドウにドロップしても開けます。',

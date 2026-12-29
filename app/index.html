@@ -16,7 +16,8 @@
     </script>
     <title>ScoreDeck – 기타 타브 악보 플레이어</title>
     <link rel="icon" href="./icons/icon-192.png" />
-    <script src="./alphatab/alphaTab.min.js"></script>
+    <!-- defer: 1.2 MB, must not hold back the first paint; still runs before the module scripts (document order) -->
+    <script src="./alphatab/alphaTab.min.js" defer></script>
   </head>
   <body class="app">
     <header class="toolbar">
@@ -166,6 +167,10 @@
         <section class="recent" id="recent" aria-labelledby="recent-head" hidden>
           <h2 id="recent-head" data-i18n="recent"></h2>
           <ul class="rows" id="recent-list"></ul>
+        </section>
+        <section class="recent" id="shared" aria-labelledby="shared-head" hidden>
+          <h2 id="shared-head" data-i18n="shared"></h2>
+          <ul class="rows" id="shared-list"></ul>
         </section>
         <p class="formats" data-i18n="formats"></p>
         <p class="drag-hint" data-i18n="dragHint"></p>

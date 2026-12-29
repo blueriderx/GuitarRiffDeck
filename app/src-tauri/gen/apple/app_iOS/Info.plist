@@ -53,6 +53,10 @@
 				<string>gp5</string>
 				<string>gpx</string>
 			</array>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>kr.gpview.guitarpro</string>
+			</array>
 			<key>CFBundleTypeName</key>
 			<string>Guitar Pro</string>
 			<key>CFBundleTypeRole</key>
@@ -64,6 +68,10 @@
 			<key>CFBundleTypeExtensions</key>
 			<array>
 				<string>musicxml</string>
+			</array>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.recordare.musicxml.uncompressed</string>
 			</array>
 			<key>CFBundleTypeName</key>
 			<string>MusicXML</string>
@@ -144,5 +152,9 @@
 			</dict>
 		</dict>
 	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
 </dict>
 </plist>
