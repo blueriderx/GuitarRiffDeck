@@ -15,8 +15,11 @@ Guitar Pro와 MusicXML 악보를 열어 보고, 들으면서 연습하는 앱(ma
 | macOS (Apple Silicon) | `.dmg` | 막히면 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기** |
 | Windows (x64) | `-setup.exe` | SmartScreen 경고가 나오면 **추가 정보** → **실행** |
 | Android 7.0 이상 | `.apk` | 이 출처의 앱 설치를 허용 |
+| iOS 15 이상 (시험판) | `-ios-unsigned.ipa` | 서명이 없어 바로 설치되지 않습니다. AltStore, Sideloadly 같은 도구로 직접 서명해 설치 |
 
 Apple 공증이나 Windows 코드 서명을 받지 않은 앱이라 이런 경고가 나옵니다.
+
+iOS 파일은 실제 기기에서 실행을 확인하지 못한 시험판이며, 유튜브 연동은 아직 되지 않습니다.
 
 ### 기능
 
@@ -85,8 +88,11 @@ An app for viewing Guitar Pro and MusicXML scores and practising along with them
 | macOS (Apple Silicon) | `.dmg` | If blocked: System Settings → Privacy & Security → **Open Anyway** |
 | Windows (x64) | `-setup.exe` | If SmartScreen warns you: **More info** → **Run anyway** |
 | Android 7.0 or later | `.apk` | Allow installing apps from this source |
+| iOS 15 or later (experimental) | `-ios-unsigned.ipa` | Unsigned, so it cannot be installed directly. Sign and install it yourself with a tool such as AltStore or Sideloadly |
 
 These warnings appear because the app is not notarized by Apple or code-signed for Windows.
+
+The iOS file is an experimental build that has not been run on a real device yet, and YouTube sync does not work in it.
 
 ### Features
 
