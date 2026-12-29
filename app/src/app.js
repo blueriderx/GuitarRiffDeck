@@ -430,7 +430,7 @@ api.scoreLoaded.on((score) => {
   $('song').hidden = false;
   $('player').hidden = false;
   $('tracks-toggle').hidden = false;
-  $('print').hidden = androidApp; // Android's WebView has no printing (wry print is a no-op there)
+  $('print').hidden = !!tauri && !desktopApp; // Android/iOS apps: the WebView has no printing (wry print and window.print() do nothing there)
   $('brand-name').hidden = true;
   $('title').textContent = score.title || fileName || t('untitled');
   $('artist').textContent = score.artist || '';
@@ -1249,7 +1249,7 @@ function renderFonts() {
 
 // ---- data
 for (const el of $('settings').querySelectorAll('.app-only')) el.hidden = !desktopApp;
-$('print-key').hidden = androidApp;
+$('print-key').hidden = !!tauri && !desktopApp;
 $('presets-dir').addEventListener('click', () => tauri.core.invoke('presets_open_dir').catch((e) => toast(t('err.presetsDir', { e }))));
 $('presets-export-all').addEventListener('click', async () => {
   try {

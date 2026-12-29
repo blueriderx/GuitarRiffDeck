@@ -19,7 +19,7 @@ Guitar Pro와 MusicXML 악보를 열어 보고, 들으면서 연습하는 앱(ma
 
 Apple 공증이나 Windows 코드 서명을 받지 않은 앱이라 이런 경고가 나옵니다.
 
-iOS 파일은 실제 기기에서 실행을 확인하지 못한 시험판이며, 유튜브 연동은 아직 되지 않습니다.
+iOS 파일은 시뮬레이터에서만 확인했고 실제 기기에서는 실행해 보지 못한 시험판이며, 유튜브 연동과 인쇄는 아직 되지 않습니다.
 
 ### 기능
 
@@ -92,7 +92,7 @@ An app for viewing Guitar Pro and MusicXML scores and practising along with them
 
 These warnings appear because the app is not notarized by Apple or code-signed for Windows.
 
-The iOS file is an experimental build that has not been run on a real device yet, and YouTube sync does not work in it.
+The iOS file is an experimental build that has been checked only in the simulator, not on a real device, and YouTube sync and printing do not work in it.
 
 ### Features
 
