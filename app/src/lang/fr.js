@@ -1,7 +1,7 @@
 // French UI text (keys as in src/i18n.js).
 export default {
-  app: 'GuitarRiffDeck',
-  docTitle: '{title} — GuitarRiffDeck',
+  app: 'ScoreDeck',
+  docTitle: '{title} — ScoreDeck',
   untitled: 'Sans titre',
   tracksToggle: 'Médias et pistes',
   settings: 'Réglages',
@@ -253,7 +253,7 @@ export default {
   'lic.generalUser': '<strong>GeneralUser GS</strong> — GeneralUser GS License 2.0 (gratuite, redistribuable), © S. Christian Collins',
 
   // pop-out video window (video.html)
-  'video.title': 'GuitarRiffDeck — Vidéo',
+  'video.title': 'ScoreDeck — Vidéo',
   'video.solo': 'Lecture indépendante, non synchronisée avec la partition.',
   'video.resync': 'Suivre la partition',
   'video.play': 'Lire la vidéo seule (Espace)',
@@ -261,8 +261,8 @@ export default {
   'video.fullscreen': 'Plein écran (F)',
   // pop-out metronome/tuner windows (metro.html, tuner.html)
   'pop.own': 'Fenêtre',
-  'metro.title': 'GuitarRiffDeck — Métronome',
-  'tuner.title': 'GuitarRiffDeck — Accordeur',
+  'metro.title': 'ScoreDeck — Métronome',
+  'tuner.title': 'ScoreDeck — Accordeur',
   'err.popWin': 'Impossible d’ouvrir la fenêtre. ({e})',
 
   'mt.start': 'Démarrer (Espace)',

@@ -1,6 +1,6 @@
 {
-  "name": "GuitarRiffDeck – 기타 타브 악보 플레이어",
-  "short_name": "GuitarRiffDeck",
+  "name": "ScoreDeck – 기타 타브 악보 플레이어",
+  "short_name": "ScoreDeck",
   "description": "기타 프로 파일을 열어 타브·악보를 보고 재생하는 앱",
   "lang": "ko",
   "start_url": "./",

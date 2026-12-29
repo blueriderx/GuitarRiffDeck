@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">"GuitarRiffDeck"</string>
-    <string name="main_activity_title">"GuitarRiffDeck"</string>
+    <string name="app_name">"ScoreDeck"</string>
+    <string name="main_activity_title">"ScoreDeck"</string>
 </resources>

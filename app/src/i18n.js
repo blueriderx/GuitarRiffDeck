@@ -9,8 +9,8 @@ import de from './lang/de.js';
 import fr from './lang/fr.js';
 
 const ko = {
-  app: 'GuitarRiffDeck',
-  docTitle: '{title} — GuitarRiffDeck',
+  app: 'ScoreDeck',
+  docTitle: '{title} — ScoreDeck',
   untitled: '제목 없음',
   tracksToggle: '음원과 트랙',
   settings: '설정',
@@ -262,7 +262,7 @@ const ko = {
   'lic.generalUser': '<strong>GeneralUser GS</strong> — GeneralUser GS License 2.0 (무료, 재배포 가능), © S. Christian Collins',
 
   // pop-out video window (video.html)
-  'video.title': 'GuitarRiffDeck — 영상',
+  'video.title': 'ScoreDeck — 영상',
   'video.solo': '단독 재생 중이에요. 악보와 맞춰지지 않아요.',
   'video.resync': '악보에 맞추기',
   'video.play': '영상만 재생 (Space)',
@@ -270,8 +270,8 @@ const ko = {
   'video.fullscreen': '전체 화면 (F)',
   // pop-out metronome/tuner windows (metro.html, tuner.html)
   'pop.own': '별도 창으로',
-  'metro.title': 'GuitarRiffDeck — 메트로놈',
-  'tuner.title': 'GuitarRiffDeck — 튜너',
+  'metro.title': 'ScoreDeck — 메트로놈',
+  'tuner.title': 'ScoreDeck — 튜너',
   'err.popWin': '창을 열 수 없어요. ({e})',
 
   'mt.start': '시작 (Space)',
@@ -321,8 +321,8 @@ const ko = {
 };
 
 const en = {
-  app: 'GuitarRiffDeck',
-  docTitle: '{title} — GuitarRiffDeck',
+  app: 'ScoreDeck',
+  docTitle: '{title} — ScoreDeck',
   untitled: 'Untitled',
   tracksToggle: 'Media and tracks',
   settings: 'Settings',
@@ -565,15 +565,15 @@ const en = {
   'lic.sonivox': 'Sonivox sound font (default)',
   'lic.generalUser': '<strong>GeneralUser GS</strong> — GeneralUser GS License 2.0 (free, redistributable), © S. Christian Collins',
 
-  'video.title': 'GuitarRiffDeck — Video',
+  'video.title': 'ScoreDeck — Video',
   'video.solo': 'Playing on its own, not following the score.',
   'video.resync': 'Follow the score',
   'video.play': 'Play video only (Space)',
   'video.seek': 'Video position (←/→ 5 s)',
   'video.fullscreen': 'Full screen (F)',
   'pop.own': 'Open in window',
-  'metro.title': 'GuitarRiffDeck — Metronome',
-  'tuner.title': 'GuitarRiffDeck — Tuner',
+  'metro.title': 'ScoreDeck — Metronome',
+  'tuner.title': 'ScoreDeck — Tuner',
   'err.popWin': 'Cannot open the window. ({e})',
 
   'mt.start': 'Start (Space)',

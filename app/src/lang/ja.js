@@ -1,7 +1,7 @@
 // Japanese UI text (keys as in src/i18n.js).
 export default {
-  app: 'GuitarRiffDeck',
-  docTitle: '{title} — GuitarRiffDeck',
+  app: 'ScoreDeck',
+  docTitle: '{title} — ScoreDeck',
   untitled: '無題',
   tracksToggle: '音源とトラック',
   settings: '設定',
@@ -253,7 +253,7 @@ export default {
   'lic.generalUser': '<strong>GeneralUser GS</strong> — GeneralUser GS License 2.0(無料、再配布可)、© S. Christian Collins',
 
   // pop-out video window (video.html)
-  'video.title': 'GuitarRiffDeck — 動画',
+  'video.title': 'ScoreDeck — 動画',
   'video.solo': '単独で再生中です。楽譜とは連動しません。',
   'video.resync': '楽譜に合わせる',
   'video.play': '動画のみ再生 (Space)',
@@ -261,8 +261,8 @@ export default {
   'video.fullscreen': '全画面 (F)',
   // pop-out metronome/tuner windows (metro.html, tuner.html)
   'pop.own': '別ウィンドウで開く',
-  'metro.title': 'GuitarRiffDeck — メトロノーム',
-  'tuner.title': 'GuitarRiffDeck — チューナー',
+  'metro.title': 'ScoreDeck — メトロノーム',
+  'tuner.title': 'ScoreDeck — チューナー',
   'err.popWin': 'ウィンドウを開けません。({e})',
 
   'mt.start': '開始 (Space)',

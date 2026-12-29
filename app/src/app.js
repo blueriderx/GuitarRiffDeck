@@ -200,7 +200,7 @@ document.addEventListener('drop', (e) => {
   document.body.classList.remove('dragging');
   openFile(e.dataTransfer.files[0]);
 });
-// Installed desktop app: "Open with GuitarRiffDeck" from the file manager.
+// Installed desktop app: "Open with ScoreDeck" from the file manager.
 if ('launchQueue' in window) {
   window.launchQueue.setConsumer(async (params) => {
     if (params.files?.length) openFile(await params.files[0].getFile());

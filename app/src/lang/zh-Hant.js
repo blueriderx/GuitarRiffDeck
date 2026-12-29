@@ -1,7 +1,7 @@
 // Traditional Chinese UI text (keys as in src/i18n.js).
 export default {
-  app: 'GuitarRiffDeck',
-  docTitle: '{title} — GuitarRiffDeck',
+  app: 'ScoreDeck',
+  docTitle: '{title} — ScoreDeck',
   untitled: '未命名',
   tracksToggle: '影音與音軌',
   settings: '設定',
@@ -253,7 +253,7 @@ export default {
   'lic.generalUser': '<strong>GeneralUser GS</strong> — GeneralUser GS License 2.0（免費，可再散布），© S. Christian Collins',
 
   // pop-out video window (video.html)
-  'video.title': 'GuitarRiffDeck — 影片',
+  'video.title': 'ScoreDeck — 影片',
   'video.solo': '正在獨立播放，未與樂譜同步。',
   'video.resync': '與樂譜同步',
   'video.play': '僅播放影片 (Space)',
@@ -261,8 +261,8 @@ export default {
   'video.fullscreen': '全螢幕 (F)',
   // pop-out metronome/tuner windows (metro.html, tuner.html)
   'pop.own': '以獨立視窗開啟',
-  'metro.title': 'GuitarRiffDeck — 節拍器',
-  'tuner.title': 'GuitarRiffDeck — 調音器',
+  'metro.title': 'ScoreDeck — 節拍器',
+  'tuner.title': 'ScoreDeck — 調音器',
   'err.popWin': '無法開啟視窗。({e})',
 
   'mt.start': '開始 (Space)',

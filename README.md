@@ -1,4 +1,4 @@
-# GuitarRiffDeck
+# ScoreDeck
 
 [한국어](#한국어) · [English](#english)
 
@@ -8,7 +8,7 @@ Guitar Pro와 MusicXML 악보를 열어 보고, 들으면서 연습하는 앱(ma
 
 ### 다운로드
 
-[최신 버전 받기](https://github.com/blueriderx/GuitarRiffDeck/releases/latest)
+[최신 버전 받기](https://github.com/blueriderx/ScoreDeck/releases/latest)
 
 | 플랫폼 | 파일 | 처음 실행할 때 |
 |---|---|---|
@@ -78,7 +78,7 @@ An app for viewing Guitar Pro and MusicXML scores and practising along with them
 
 ### Download
 
-[Get the latest version](https://github.com/blueriderx/GuitarRiffDeck/releases/latest)
+[Get the latest version](https://github.com/blueriderx/ScoreDeck/releases/latest)
 
 | Platform | File | On first launch |
 |---|---|---|

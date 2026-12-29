@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "GuitarRiffDeck",
+  "productName": "ScoreDeck",
   "mainBinaryName": "GPView",
   "version": "1.0.0",
   "identifier": "kr.gpview.app",
@@ -13,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "GuitarRiffDeck",
+        "title": "ScoreDeck",
         "width": 1280,
         "height": 800,
         "minWidth": 720,

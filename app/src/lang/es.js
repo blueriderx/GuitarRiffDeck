@@ -1,7 +1,7 @@
 // Spanish UI text (keys as in src/i18n.js).
 export default {
-  app: 'GuitarRiffDeck',
-  docTitle: '{title} — GuitarRiffDeck',
+  app: 'ScoreDeck',
+  docTitle: '{title} — ScoreDeck',
   untitled: 'Sin título',
   tracksToggle: 'Medios y pistas',
   settings: 'Ajustes',
@@ -244,15 +244,15 @@ export default {
   'lic.sonivox': 'Sound font Sonivox (predeterminada)',
   'lic.generalUser': '<strong>GeneralUser GS</strong> — GeneralUser GS License 2.0 (gratuita, redistribuible), © S. Christian Collins',
 
-  'video.title': 'GuitarRiffDeck — Vídeo',
+  'video.title': 'ScoreDeck — Vídeo',
   'video.solo': 'Se reproduce por separado, sin seguir la partitura.',
   'video.resync': 'Seguir la partitura',
   'video.play': 'Reproducir solo el vídeo (Espacio)',
   'video.seek': 'Posición del vídeo (←/→ 5 s)',
   'video.fullscreen': 'Pantalla completa (F)',
   'pop.own': 'Abrir en ventana',
-  'metro.title': 'GuitarRiffDeck — Metrónomo',
-  'tuner.title': 'GuitarRiffDeck — Afinador',
+  'metro.title': 'ScoreDeck — Metrónomo',
+  'tuner.title': 'ScoreDeck — Afinador',
   'err.popWin': 'No se puede abrir la ventana. ({e})',
 
   'mt.start': 'Iniciar (Espacio)',

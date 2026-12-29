@@ -5,7 +5,7 @@ use tauri::{AppHandle, Manager};
 const EXT: &str = "json";
 #[cfg(desktop)]
 fn filter() -> &'static str {
-  crate::tr(["GuitarRiffDeck 프리셋 (JSON)", "GuitarRiffDeck presets (JSON)", "Presets de GuitarRiffDeck (JSON)", "GuitarRiffDeck プリセット (JSON)", "GuitarRiffDeck 预设 (JSON)", "GuitarRiffDeck 預設集 (JSON)", "GuitarRiffDeck-Presets (JSON)", "Préréglages GuitarRiffDeck (JSON)"])
+  crate::tr(["ScoreDeck 프리셋 (JSON)", "ScoreDeck presets (JSON)", "Presets de ScoreDeck (JSON)", "ScoreDeck プリセット (JSON)", "ScoreDeck 预设 (JSON)", "ScoreDeck 預設集 (JSON)", "ScoreDeck-Presets (JSON)", "Préréglages ScoreDeck (JSON)"])
 }
 // src/media.js VIDEO_EXTS + AUDIO_EXTS: the only local files an imported preset may open to the page.
 #[cfg(desktop)]

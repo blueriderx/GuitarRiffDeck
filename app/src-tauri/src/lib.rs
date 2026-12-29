@@ -239,10 +239,10 @@ fn set_lang(app: AppHandle, lang: String) -> Result<(), String> {
     app.set_menu(build_menu(&app).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
   }
   for (label, title) in [
-    ("main", "GuitarRiffDeck"),
-    ("video", tr(["GuitarRiffDeck — 영상", "GuitarRiffDeck — Video", "GuitarRiffDeck — Vídeo", "GuitarRiffDeck — 動画", "GuitarRiffDeck — 视频", "GuitarRiffDeck — 影片", "GuitarRiffDeck — Video", "GuitarRiffDeck — Vidéo"])),
-    ("metro", tr(["GuitarRiffDeck — 메트로놈", "GuitarRiffDeck — Metronome", "GuitarRiffDeck — Metrónomo", "GuitarRiffDeck — メトロノーム", "GuitarRiffDeck — 节拍器", "GuitarRiffDeck — 節拍器", "GuitarRiffDeck — Metronom", "GuitarRiffDeck — Métronome"])),
-    ("tuner", tr(["GuitarRiffDeck — 튜너", "GuitarRiffDeck — Tuner", "GuitarRiffDeck — Afinador", "GuitarRiffDeck — チューナー", "GuitarRiffDeck — 调音器", "GuitarRiffDeck — 調音器", "GuitarRiffDeck — Stimmgerät", "GuitarRiffDeck — Accordeur"])),
+    ("main", "ScoreDeck"),
+    ("video", tr(["ScoreDeck — 영상", "ScoreDeck — Video", "ScoreDeck — Vídeo", "ScoreDeck — 動画", "ScoreDeck — 视频", "ScoreDeck — 影片", "ScoreDeck — Video", "ScoreDeck — Vidéo"])),
+    ("metro", tr(["ScoreDeck — 메트로놈", "ScoreDeck — Metronome", "ScoreDeck — Metrónomo", "ScoreDeck — メトロノーム", "ScoreDeck — 节拍器", "ScoreDeck — 節拍器", "ScoreDeck — Metronom", "ScoreDeck — Métronome"])),
+    ("tuner", tr(["ScoreDeck — 튜너", "ScoreDeck — Tuner", "ScoreDeck — Afinador", "ScoreDeck — チューナー", "ScoreDeck — 调音器", "ScoreDeck — 調音器", "ScoreDeck — Stimmgerät", "ScoreDeck — Accordeur"])),
   ] {
     if let Some(w) = app.get_window(label) {
       let _ = w.set_title(title);
@@ -266,7 +266,7 @@ fn build_menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     .build()?;
   let view = SubmenuBuilder::new(app, tr(["보기", "View", "Visualización", "表示", "显示", "顯示方式", "Darstellung", "Présentation"])).fullscreen().build()?;
   let window = SubmenuBuilder::new(app, tr(["창", "Window", "Ventana", "ウインドウ", "窗口", "視窗", "Fenster", "Fenêtre"])).minimize().maximize().build()?;
-  let app_menu = SubmenuBuilder::new(app, "GuitarRiffDeck")
+  let app_menu = SubmenuBuilder::new(app, "ScoreDeck")
     .about(None).separator().item(&settings).separator().services().separator()
     .hide().hide_others().show_all().separator().quit()
     .build()?;
